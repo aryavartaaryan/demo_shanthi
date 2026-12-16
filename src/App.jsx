@@ -10,14 +10,17 @@ import Programmes from './components/sections/Programmes';
 import Interlude from './components/sections/Interlude';
 import Approach from './components/sections/Approach';
 import Testimonials from './components/sections/Testimonials';
+import GroupSessions from './components/sections/GroupSessions';
 import ClarityCall from './components/sections/ClarityCall';
 import FloatingCta from './components/ui/FloatingCta';
 import Footer from './components/layout/Footer';
 import ProgrammeModal from './components/modals/ProgrammeModal';
+import GroupSessionsModal from './components/modals/GroupSessionsModal';
 import StoryModal from './components/modals/StoryModal';
 
 export default function App() {
   const [programmeId, setProgrammeId] = useState(null);
+  const [groupsOpen, setGroupsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [introDone, setIntroDone] = useState(
     () => typeof window !== 'undefined' && !!sessionStorage.getItem('sa-intro-seen')
@@ -51,6 +54,7 @@ export default function App() {
         <Interlude />
         <Approach />
         <Testimonials />
+        <GroupSessions onExplore={() => setGroupsOpen(true)} onBook={openBooking} />
         <ClarityCall onBook={openBooking} />
       </main>
 
@@ -64,6 +68,14 @@ export default function App() {
         onBook={() => {
           setProgrammeId(null);
           openBooking();
+        }}
+      />
+      <GroupSessionsModal
+        open={groupsOpen}
+        onClose={() => setGroupsOpen(false)}
+        onBook={() => {
+          setGroupsOpen(false);
+          window.setTimeout(openBooking, 220);
         }}
       />
       <StoryModal

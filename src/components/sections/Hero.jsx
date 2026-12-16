@@ -80,14 +80,14 @@ const v = {
 const KICKER_WORDS = ['Healer', 'Coach', 'Mentor'];
 
 const TITLE_LINES = [
-  { text: 'Transform' },
-  { text: 'with', connector: true },
-  { text: 'Shanthi' },
+  { text: 'Come Home' },
+  { text: 'to', connector: true },
+  { text: 'Yourself' },
 ];
 
 const LEDE_LINES = [
-  'Find your way back to yourself',
-  'through a journey of healing, self-discovery and personal transformation.',
+  'Find your way back — through a journey of healing,',
+  'self-discovery and personal transformation.',
 ];
 
 export default function Hero({ onBook, ready = true }) {
@@ -130,7 +130,7 @@ export default function Hero({ onBook, ready = true }) {
 
   const state = reduce ? 'show' : ready ? 'show' : 'hidden';
   const initial = reduce ? false : 'hidden';
-  const title = 'Transform with Shanthi';
+  const title = 'Come Home to Yourself';
 
   return (
     <section
@@ -197,7 +197,7 @@ export default function Hero({ onBook, ready = true }) {
           ))}
         </motion.p>
 
-        {/* Headline — masked line reveal: Transform / with / Shanthi */}
+        {/* Headline — masked line reveal: Come Home / to / Yourself */}
         <h1 className="hero__title" aria-label={title}>
           {TITLE_LINES.map((line, i) => (
             <span
