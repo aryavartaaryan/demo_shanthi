@@ -1,0 +1,79 @@
+import { useCallback, useState } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { booking } from './data/content';
+import Preloader from './components/ui/Preloader';
+import Navigation from './components/layout/Navigation';
+import Hero from './components/sections/Hero';
+import Philosophy from './components/sections/Philosophy';
+import MeetShanthi from './components/sections/MeetShanthi';
+import Programmes from './components/sections/Programmes';
+import Interlude from './components/sections/Interlude';
+import Approach from './components/sections/Approach';
+import Testimonials from './components/sections/Testimonials';
+import ClarityCall from './components/sections/ClarityCall';
+import FloatingCta from './components/ui/FloatingCta';
+import Footer from './components/layout/Footer';
+import ProgrammeModal from './components/modals/ProgrammeModal';
+import StoryModal from './components/modals/StoryModal';
+
+export default function App() {
+  const [programmeId, setProgrammeId] = useState(null);
+  const [storyOpen, setStoryOpen] = useState(false);
+  const [introDone, setIntroDone] = useState(
+    () => typeof window !== 'undefined' && !!sessionStorage.getItem('sa-intro-seen')
+  );
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+
+  const openBooking = useCallback(() => {
+    window.open(booking.calendlyUrl, '_blank', 'noopener,noreferrer');
+  }, []);
+
+  const openProgramme = useCallback((id) => {
+    setStoryOpen(false);
+    setProgrammeId(id);
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <Preloader onDone={() => setIntroDone(true)} />
+      <div className="grain" aria-hidden="true" />
+      <motion.div className="progress-bar" style={{ scaleX }} aria-hidden="true" />
+
+      <Navigation onBook={openBooking} onOpenProgramme={openProgramme} />
+
+      <main id="main">
+        <Hero onBook={openBooking} ready={introDone} />
+        <Philosophy />
+        <MeetShanthi onOpenStory={() => setStoryOpen(true)} onBook={openBooking} />
+        <Programmes onOpenProgramme={openProgramme} onBook={openBooking} />
+        <Interlude />
+        <Approach />
+        <Testimonials />
+        <ClarityCall onBook={openBooking} />
+      </main>
+
+      <Footer onBook={openBooking} onOpenProgramme={openProgramme} />
+
+      <FloatingCta onBook={openBooking} />
+
+      <ProgrammeModal
+        programmeId={programmeId}
+        onClose={() => setProgrammeId(null)}
+        onBook={() => {
+          setProgrammeId(null);
+          openBooking();
+        }}
+      />
+      <StoryModal
+        open={storyOpen}
+        onClose={() => setStoryOpen(false)}
+        onBook={() => {
+          setStoryOpen(false);
+          window.setTimeout(openBooking, 220);
+        }}
+      />
+    </MotionConfig>
+  );
+}
