@@ -40,7 +40,7 @@ export default function Philosophy() {
 
       {/* The Gratitude Collection — a living series of nature thank-yous */}
       <div className="gratitude__collection container">
-        <Reveal className="gratitude__collection-head">
+        <Reveal variant="up" y={46} duration={1.05} className="gratitude__collection-head">
           <span className="eyebrow">The Gratitude Collection</span>
           <p className="gratitude__collection-lede">
             A living series of thank-yous — nature's quiet reminders of everything
@@ -52,7 +52,9 @@ export default function Philosophy() {
             <Reveal
               key={c.id}
               variant="up"
-              delay={i * 0.09}
+              y={56}
+              duration={1.1}
+              delay={i * 0.14}
               className={`gratitude__series-cell${i % 2 ? ' is-offset' : ''}`}
             >
               <figure>

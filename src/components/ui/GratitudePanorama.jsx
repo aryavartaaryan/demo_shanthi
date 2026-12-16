@@ -54,9 +54,9 @@ export default function GratitudePanorama() {
 
   return (
     <Reveal
-      variant="scale"
-      duration={1.3}
-      amount={0.15}
+      variant="clip"
+      duration={1.4}
+      amount={0.32}
       className="gratitude__stage"
       role="region"
       aria-roledescription="carousel"
