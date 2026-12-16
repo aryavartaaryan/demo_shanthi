@@ -80,9 +80,9 @@ const v = {
 const KICKER_WORDS = ['Healer', 'Coach', 'Mentor'];
 
 const TITLE_LINES = [
-  { text: 'Come Home' },
-  { text: 'to', connector: true },
-  { text: 'Yourself' },
+  { text: 'Made Whole' },
+  { text: 'to make', connector: true },
+  { text: 'You Whole' },
 ];
 
 const LEDE_LINES = [
@@ -90,7 +90,7 @@ const LEDE_LINES = [
   'self-discovery and personal transformation.',
 ];
 
-export default function Hero({ onBook, ready = true }) {
+export default function Hero({ onOpenStory, ready = true }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
 
@@ -123,14 +123,14 @@ export default function Hero({ onBook, ready = true }) {
     [mx, my, reduce]
   );
 
-  const goExplore = (e) => {
+  const goToProgrammes = (e) => {
     e.preventDefault();
-    document.querySelector('#approach')?.scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('#programmes')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const state = reduce ? 'show' : ready ? 'show' : 'hidden';
   const initial = reduce ? false : 'hidden';
-  const title = 'Come Home to Yourself';
+  const title = 'Made Whole to Make You Whole';
 
   return (
     <section
@@ -197,7 +197,7 @@ export default function Hero({ onBook, ready = true }) {
           ))}
         </motion.p>
 
-        {/* Headline — masked line reveal: Come Home / to / Yourself */}
+        {/* Headline — masked line reveal: Made Whole / to make / You Whole */}
         <h1 className="hero__title" aria-label={title}>
           {TITLE_LINES.map((line, i) => (
             <span
@@ -244,18 +244,15 @@ export default function Hero({ onBook, ready = true }) {
 
         {/* Calls to action */}
         <motion.div className="hero__cta" initial={initial} animate={state} variants={v.cta}>
-          <button className="btn btn--light hero__cta-primary" onClick={onBook} type="button">
-            Book a Free Clarity Call
+          <button className="btn btn--light hero__cta-primary" onClick={goToProgrammes} type="button">
+            Explore Programmes
             <span className="btn__arrow" aria-hidden="true">
               <ArrowRight size={15} />
             </span>
           </button>
-          <a className="hero__cta-link" href="#approach" onClick={goExplore}>
-            Explore My Approach
-            <span aria-hidden="true">
-              <ArrowRight size={14} />
-            </span>
-          </a>
+          <button className="btn btn--ghost hero__cta-secondary" onClick={onOpenStory} type="button">
+            My Story
+          </button>
         </motion.div>
       </motion.div>
 
