@@ -1177,8 +1177,7 @@ ol {
   inset: -0.9rem -0.9rem 0.9rem 0.9rem;
   z-index: 0;
   border: 1px solid rgba(231, 211, 178, 0.6);
-  border-radius: 1.1rem 0 0;
-  clip-path: polygon(0 5%, 4% 0, 87% 0, 100% 13%, 100% 100%, 0 100%);
+  border-radius: 1.55rem;
   pointer-events: none;
 }
 .hero__portrait-stage {
@@ -1188,8 +1187,7 @@ ol {
   overflow: hidden;
   background: #6f776c;
   border: 1px solid rgba(245, 234, 216, 0.34);
-  border-radius: 1rem 0 0;
-  clip-path: polygon(0 5%, 4% 0, 87% 0, 100% 13%, 100% 100%, 0 100%);
+  border-radius: 1.5rem;
   box-shadow: 0 42px 86px -38px rgba(0, 0, 0, 0.72), 0 16px 36px -24px rgba(8, 15, 11, 0.55);
 }
 .hero__portrait-img {
@@ -1856,7 +1854,7 @@ ol {
   width: 100%;
   color: var(--ivory);
   cursor: pointer;
-  border-radius: 0;
+  border-radius: 26px;
 }
 /* The visual surface is its own layer: framer-motion drives its lift, dim,
    image zoom and sheen (see Programmes.jsx), so entrance transforms on the
@@ -1877,23 +1875,7 @@ ol {
   transition: box-shadow 0.65s var(--ease), opacity 0.55s var(--ease);
   will-change: transform, opacity;
 }
-/* Brochure-cut corners — the whole card is notched (one corner per card,
-   echoing the clipped imagery of the reference design). */
-.prog-card--feature .prog-card__surface {
-  clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
-}
-.prog-card--life .prog-card__surface {
-  clip-path: polygon(0 0, 90% 0, 100% 14%, 100% 100%, 0 100%);
-}
-.prog-card--regression .prog-card__surface {
-  clip-path: polygon(0 0, 100% 0, 100% 86%, 88% 100%, 0 100%);
-}
-.prog-card--narcissism .prog-card__surface {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 86%);
-}
-.prog-card--hypno .prog-card__surface {
-  clip-path: polygon(0 0, 88% 0, 100% 14%, 100% 100%, 0 100%);
-}
+  /* Corners are softly rounded in one consistent premium radius */
 
 /* Media stage — holds image, sheen and the overlay labels.
    The cut-corner shape lives here on desktop so the body copy below stays
@@ -1977,7 +1959,7 @@ ol {
 .prog-card__hit:focus-visible {
   outline: 2px solid var(--champagne);
   outline-offset: 5px;
-  border-radius: 0;
+  border-radius: 26px;
 }
 .prog-card__body {
   position: relative;
@@ -2154,7 +2136,7 @@ ol {
   .prog-card--narcissism,
   .prog-card--hypno {
     min-height: 0;
-    border-radius: 0;
+    border-radius: 26px;
     color: var(--espresso);
   }
   .prog-card__surface {
@@ -2179,23 +2161,9 @@ ol {
     height: clamp(13.5rem, 55vw, 21rem);
     background: #ece7de;
     overflow: hidden;
-  }
-  /* Cut corners return to the photograph itself on mobile */
-  .prog-card--feature .prog-card__media {
-    clip-path: polygon(0 0, 94% 0, 100% 6%, 100% 100%, 7% 100%, 0 94%);
-  }
-  .prog-card--life .prog-card__media {
-    clip-path: polygon(0 0, 90% 0, 100% 8%, 100% 100%, 0 100%);
-  }
-  .prog-card--regression .prog-card__media {
-    clip-path: polygon(0 0, 100% 0, 100% 92%, 90% 100%, 0 100%);
-  }
-  .prog-card--narcissism .prog-card__media {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 0 93%);
-  }
-  .prog-card--hypno .prog-card__media {
-    clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 0 100%);
-  }
+  border-radius: 26px 26px 0 0;
+}
+  /* Corners are softly rounded in one consistent premium radius */
   .prog-card__sheen {
     display: none;
   }
@@ -3018,7 +2986,7 @@ ol {
   inset: -1.5px;
   z-index: 0;
   background: rgba(199, 170, 128, 0.7);
-  clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
+  border-radius: 28px;
   pointer-events: none;
 }
 .groups__visual-clip {
@@ -3027,7 +2995,7 @@ ol {
   aspect-ratio: 4 / 4.9;
   overflow: hidden;
   background: var(--forest-deep);
-  clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
+  border-radius: 26px;
 }
 .groups__visual-veil {
   position: absolute;
