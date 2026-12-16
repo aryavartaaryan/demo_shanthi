@@ -2113,11 +2113,15 @@ ol {
   min-height: 318px;
 }
 .prog-card--narcissism {
-  grid-column: span 6;
+  grid-column: span 4;
   min-height: 330px;
 }
 .prog-card--hypno {
-  grid-column: span 6;
+  grid-column: span 4;
+  min-height: 330px;
+}
+.prog-card--manifest {
+  grid-column: span 4;
   min-height: 330px;
 }
 
@@ -2134,7 +2138,8 @@ ol {
   .prog-card--life,
   .prog-card--regression,
   .prog-card--narcissism,
-  .prog-card--hypno {
+  .prog-card--hypno,
+  .prog-card--manifest {
     min-height: 0;
     border-radius: 26px;
     color: var(--espresso);
@@ -3840,7 +3845,8 @@ ol {
   .prog-card--life,
   .prog-card--regression,
   .prog-card--narcissism,
-  .prog-card--hypno {
+  .prog-card--hypno,
+  .prog-card--manifest {
     grid-column: span 1;
     min-height: 300px;
   }

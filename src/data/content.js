@@ -181,6 +181,32 @@ export const programmes = [
     ],
     note: 'Hypnotherapy sessions begin with a conversation — nothing is done without your understanding and consent.',
   },
+  {
+    id: 'manifestation-life-vision',
+    order: '06',
+    name: 'Manifestation & Life Vision',
+    eyebrow: 'Relationships · Career · Health',
+    chip: null,
+    cardDescription:
+      'A focused manifestation practice for the areas that matter most — relationships, career and health — held with clarity, structure and grounded, steady action.',
+    image: '/images/nature/sunrise-field.webp',
+    heroImage: '/images/nature/sunrise-field.webp',
+    thumb: '/images/nature/sunrise-field.webp',
+    megaDescription: 'Manifestation support for relationships, career, health and the life you are building.',
+    lead: 'Manifestation is not wishful thinking — it is the practice of knowing what you are building, and letting your inner world and your daily choices move in the same direction.',
+    body: [
+      'Desire becomes direction when it is named clearly. This programme begins by mapping what you genuinely want across the areas of your life — the relationships you want to nurture, the career and purpose you are moving toward, and the health and well-being that holds it all — and then shaping a practice that keeps those visions alive in everyday life.',
+      'Through guided reflection, subconscious reprogramming and gentle accountability, the work stays grounded and personal. There are no grand promises here — only a clear mirror, honest questions, and steady companionship as you move toward a life that already feels like yours.',
+    ],
+    offers: [
+      'Relationships — cultivating connections that feel honest, warm and reciprocal',
+      'Career & Purpose — clarifying direction, confidence and aligned professional growth',
+      'Health & Well-being — supporting vitality, balance and a kinder relationship with your body',
+      'Vision & Focus — turning scattered wishes into clear, steady intentions',
+      'Aligned Action — small, sustainable steps that match the life you are building',
+    ],
+    note: 'This programme is offered as a personal-development practice and accompaniment — not a substitute for medical, legal or financial advice.',
+  },
 ];
 
 // ---------- Philosophy pillars (Section C) ----------
