@@ -41,10 +41,11 @@ export const navLinks = [
   { label: 'Therapies & Programmes', href: '#programmes', id: 'programmes', mega: true },
   { label: 'My Approach', href: '#approach', id: 'approach' },
   { label: 'Testimonials', href: '#testimonials', id: 'testimonials' },
+  { label: 'Group Sessions', href: '#groups', id: 'groups' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
-export const sectionIds = ['home', 'philosophy', 'about', 'programmes', 'approach', 'testimonials', 'contact'];
+export const sectionIds = ['home', 'philosophy', 'about', 'programmes', 'approach', 'testimonials', 'groups', 'contact'];
 
 // ---------- Programmes ----------
 // `image` = card image, `heroImage` = modal banner, `thumb` = mega-menu thumbnail
@@ -262,6 +263,41 @@ export const clarityPoints = [
   'Clarity on which path may serve you best',
   'A calm first step — nothing more is expected',
 ];
+
+// ---------- Group experiences (Workshops · Groups · Community) ----------
+// Faithful to the public group-experiences page: the themes are invitations
+// that are still being shaped — no dates, prices or outcomes are claimed.
+export const groupExperiences = {
+  eyebrow: 'Workshops · Groups · Community',
+  title: 'You don’t have to walk this journey *alone.*',
+  lede:
+    'Meaningful transformation can also happen in a shared space. Discover thoughtfully guided group experiences designed to help you explore, learn and grow together.',
+  note: 'A welcoming, accessible way to explore personal growth — in good company.',
+  cta: 'Explore Group Experiences',
+  caption: 'There is room for you in the circle.',
+  image: '/images/nature/ocean-sunrise.webp',
+  topics: [
+    { num: '01', title: 'Inner Child Healing' },
+    { num: '02', title: 'Narcissistic Abuse Recovery' },
+    { num: '03', title: 'Generational Trauma Exploration' },
+    { num: '04', title: 'Manifestation and Life Vision' },
+  ],
+  modal: {
+    kicker: 'Gathering in circle · Growing together',
+    title: 'There is room for you in the circle.',
+    intro:
+      'Thoughtfully guided group experiences can offer space to explore, learn and grow alongside others — at a pace that feels right for you.',
+    subhead: 'Explore what’s taking shape.',
+    body:
+      'These group themes are an invitation to discover what may feel meaningful to you. Each experience is being considered with care; sharing interest here does not reserve a place or commit you to take part.',
+    listTitle: 'Themes Taking Shape',
+    note:
+      'Group experiences are in development. Details and availability will be shared when an offering is ready.',
+    footNote:
+      'This is not a booking — registering interest does not reserve a place or commit you to take part.',
+    interestSubject: 'Group experiences — registering my interest',
+  },
+};
 
 // ---------- About / story modal ----------
 export const about = {
