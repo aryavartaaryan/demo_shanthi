@@ -1476,43 +1476,77 @@ ol {
   background: var(--ivory);
   padding-bottom: clamp(84px, 10vw, 160px);
 }
-/* — Gratitude strip (band of natural frames below the hero) — */
-.gratitude__strip {
+/* — Gratitude panorama (single sliding frame below the hero) — */
+.gratitude__stage {
   position: relative;
   z-index: 4;
   width: min(100% - 2 * var(--gutter), 1340px);
   margin: -120px auto 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 1.6vw, 22px);
-}
-.gratitude__cell {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-}
-.gratitude__cell-media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 24px;
+  border-radius: 30px;
   overflow: hidden;
-  box-shadow: 0 40px 70px -38px rgba(15, 22, 18, 0.7);
+  aspect-ratio: 2.42;
+  box-shadow: 0 50px 90px -42px rgba(15, 22, 18, 0.75);
+  background: var(--forest-deep);
 }
-.gratitude__cell-media::after {
+.gratitude__stage::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 3;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(248, 245, 239, 0.2);
   pointer-events: none;
 }
-.gratitude__cell-media img {
+.gratitude__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.15s var(--ease);
+  pointer-events: none;
+}
+.gratitude__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gratitude__slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 45%;
+  transform: scale(1.02);
+  transition: transform 8s linear;
 }
-.gratitude__cell figcaption {
-  padding: 15px 4px 0;
+.gratitude__slide.is-active img {
+  transform: scale(1.11);
+}
+.gratitude__slide.is-odd.is-active img {
+  transform: scale(1.11) translateX(-1.4%);
+}
+.gratitude__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 18, 15, 0.82) 0%,
+    rgba(12, 18, 15, 0.34) 32%,
+    rgba(12, 18, 15, 0) 58%
+  );
+}
+.gratitude__slide figcaption {
+  position: absolute;
+  left: clamp(22px, 3vw, 42px);
+  bottom: clamp(20px, 2.6vw, 34px);
+  z-index: 2;
+  max-width: min(520px, 62%);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease) 0.35s, transform 0.7s var(--ease) 0.35s;
+}
+.gratitude__slide.is-active figcaption {
+  opacity: 1;
+  transform: none;
 }
 .gratitude__for {
   display: block;
@@ -1520,22 +1554,22 @@ ol {
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--champagne-dark, #92754f);
+  color: var(--champagne);
 }
 .gratitude__line {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(1.02rem, 1.3vw, 1.24rem);
-  line-height: 1.35;
-  color: var(--espresso);
+  font-size: clamp(1.35rem, 2.4vw, 2.15rem);
+  line-height: 1.25;
+  color: var(--ivory);
 }
 .gratitude__tag {
   position: absolute;
-  left: 18px;
-  top: 18px;
-  z-index: 2;
+  left: clamp(18px, 2.4vw, 30px);
+  top: clamp(16px, 2.2vw, 26px);
+  z-index: 4;
   padding: 10px 16px;
   border-radius: 999px;
   background: rgba(20, 28, 23, 0.48);
@@ -1546,10 +1580,45 @@ ol {
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
-@media (max-width: 900px) {
-  .gratitude__strip {
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(14px, 3vw, 20px);
+.gratitude__dots {
+  position: absolute;
+  right: clamp(18px, 2.4vw, 32px);
+  bottom: clamp(18px, 2.2vw, 28px);
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+}
+.gratitude__dot {
+  width: 26px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(248, 245, 239, 0.32);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), width 0.35s var(--ease);
+}
+.gratitude__dot:hover {
+  background: rgba(248, 245, 239, 0.6);
+}
+.gratitude__dot.is-active {
+  width: 44px;
+  background: var(--champagne);
+}
+.gratitude__dot:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gratitude__slide img,
+  .gratitude__slide.is-active img,
+  .gratitude__slide.is-odd.is-active img {
+    transition: none;
+    transform: none;
+  }
+  .gratitude__slide figcaption {
+    transition: opacity 0.2s linear;
+    transform: none;
   }
 }
 .philosophy__head {
@@ -3916,15 +3985,19 @@ ol {
     height: 42px;
   }
 
-  .gratitude__strip {
+  .gratitude__stage {
     margin-top: -84px;
-  }
-  .gratitude__cell-media {
-    aspect-ratio: 1 / 1;
-    border-radius: 18px;
+    aspect-ratio: 1.5;
+    border-radius: 22px;
   }
   .gratitude__line {
-    font-size: 0.98rem;
+    font-size: 1.16rem;
+    margin-top: 6px;
+  }
+  .gratitude__slide figcaption {
+    left: 18px;
+    bottom: 18px;
+    max-width: 74%;
   }
   .gratitude__tag {
     left: 12px;
@@ -3932,6 +4005,18 @@ ol {
     padding: 8px 12px;
     letter-spacing: 0.22em;
     font-size: 0.52rem;
+  }
+  .gratitude__dots {
+    right: 14px;
+    bottom: 14px;
+    gap: 6px;
+  }
+  .gratitude__dot {
+    width: 18px;
+    height: 2.5px;
+  }
+  .gratitude__dot.is-active {
+    width: 30px;
   }
   .philosophy__imgs {
     grid-template-columns: 1fr 1fr;
