@@ -2,75 +2,14 @@ import { pillars } from '../../data/content';
 import Reveal from '../ui/Reveal';
 import ScrollWords from '../ui/ScrollWords';
 import ParallaxImg from '../ui/ParallaxImg';
+import GratitudePanorama from '../ui/GratitudePanorama';
 
 export default function Philosophy() {
   return (
     <section id="philosophy" className="philosophy" aria-label="The philosophy behind Shanthi's work">
-      {/* Gratitude strip — a band of natural imagery overlapping the hero,
-          each frame holding a thank-you to the universe */}
-      <Reveal variant="scale" duration={1.3} amount={0.15} className="gratitude__strip">
-        <span className="gratitude__tag">A thank you to the universe</span>
-        <figure className="gratitude__cell">
-          <div className="gratitude__cell-media">
-            <ParallaxImg
-              src="/images/nature/gratitude-stars.webp"
-              alt="A starry night sky arching above dark mountain ridges"
-              strength={2.4}
-              position="50% 45%"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span className="gratitude__for">Gratitude</span>
-            <span className="gratitude__line">For the mystery that holds us.</span>
-          </figcaption>
-        </figure>
-        <figure className="gratitude__cell">
-          <div className="gratitude__cell-media">
-            <ParallaxImg
-              src="/images/nature/gratitude-blossom.webp"
-              alt="Cherry blossom branches in soft pastel morning light"
-              strength={2.4}
-              position="50% 50%"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span className="gratitude__for">Gratitude</span>
-            <span className="gratitude__line">For second springs, and beginning again.</span>
-          </figcaption>
-        </figure>
-        <figure className="gratitude__cell">
-          <div className="gratitude__cell-media">
-            <ParallaxImg
-              src="/images/nature/gratitude-meadow.webp"
-              alt="A wildflower meadow glowing in golden-hour light"
-              strength={2.4}
-              position="50% 55%"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span className="gratitude__for">Gratitude</span>
-            <span className="gratitude__line">For the small, everyday beauties.</span>
-          </figcaption>
-        </figure>
-        <figure className="gratitude__cell">
-          <div className="gratitude__cell-media">
-            <ParallaxImg
-              src="/images/nature/gratitude-aurora.webp"
-              alt="Northern lights reflected in a still mountain lake"
-              strength={2.4}
-              position="50% 50%"
-              loading="lazy"
-            />
-          </div>
-          <figcaption>
-            <span className="gratitude__for">Gratitude</span>
-            <span className="gratitude__line">For wonder that leaves us speechless.</span>
-          </figcaption>
-        </figure>
-      </Reveal>
+      {/* Gratitude panorama — one wide frame below the hero,
+          sliding through nature imagery with a thank-you each */}
+      <GratitudePanorama />
 
       <div className="container">
         <div className="philosophy__head">
