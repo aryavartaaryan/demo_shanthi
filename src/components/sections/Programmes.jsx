@@ -12,6 +12,7 @@ const CARD_CLASS = {
   'past-life-regression': 'prog-card--regression',
   'narcissistic-abuse-recovery': 'prog-card--narcissism',
   hypnotherapy: 'prog-card--hypno',
+  'manifestation-life-vision': 'prog-card--manifest',
 };
 
 /* Diagonal arrow for the mobile gallery cards (matches the reference). */
@@ -146,7 +147,7 @@ export default function Programmes({ onOpenProgramme, onBook }) {
             />
           </div>
           <Reveal delay={0.16} className="programmes__head-note">
-            Five journeys, each shaped around a different need — and around you.
+            Six journeys, each shaped around a different need — and around you.
           </Reveal>
         </div>
 
