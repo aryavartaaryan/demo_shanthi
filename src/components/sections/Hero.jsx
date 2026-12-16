@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { Fragment, useCallback, useRef } from 'react';
 import {
   motion,
   useScroll,
@@ -9,10 +9,13 @@ import {
 } from 'framer-motion';
 import { ArrowRight } from '../ui/Icons';
 import { EASE, EASE_LUXE } from '../../lib/motion';
-import useMedia from '../../hooks/useMedia';
 
-/* ——— Entrance choreography (steps 1–6) ——— */
-const makeVariants = (arch) => ({
+/* ——— Entrance choreography (steps 1–6) ———
+   The motion language is unchanged from the previous hero: a curtain
+   clip + slow zoom on the landscape, a curtain reveal on the portrait,
+   masked line-by-line headline, staggered supporting copy, then the
+   CTAs, signature and bottom cues. Only the composition (UI) is new. */
+const v = {
   bgClip: {
     hidden: { clipPath: 'inset(0 0 100% 0)' },
     show: { clipPath: 'inset(0 0 0% 0)', transition: { duration: 1.5, delay: 0.05, ease: EASE_LUXE } },
@@ -30,9 +33,9 @@ const makeVariants = (arch) => ({
     show: { opacity: 1, transition: { duration: 1.4, delay: 0.35, ease: EASE } },
   },
   portraitClip: {
-    hidden: { clipPath: `inset(100% 0 0 0${arch})` },
+    hidden: { clipPath: 'inset(100% 0 0 0)' },
     show: {
-      clipPath: `inset(0% 0 0 0${arch})`,
+      clipPath: 'inset(0% 0 0 0)',
       transition: { duration: 1.5, delay: 0.42, ease: EASE_LUXE },
     },
   },
@@ -40,7 +43,7 @@ const makeVariants = (arch) => ({
     hidden: { scale: 1.18, y: '3.5%' },
     show: { scale: 1, y: '0%', transition: { duration: 2.1, delay: 0.42, ease: EASE } },
   },
-  brand: {
+  kicker: {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.58, ease: EASE } },
   },
@@ -48,39 +51,48 @@ const makeVariants = (arch) => ({
     hidden: { y: '112%' },
     show: { y: '0%', transition: { duration: 1.1, delay: 0.74 + i * 0.12, ease: EASE } },
   }),
+  manifesto: {
+    hidden: { opacity: 0, y: 18 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.95, delay: 1.04, ease: EASE } },
+  },
   lede: (i) => ({
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.95, delay: 1.12 + i * 0.09, ease: EASE } },
+    show: { opacity: 1, y: 0, transition: { duration: 0.95, delay: 1.14 + i * 0.1, ease: EASE } },
   }),
   cta: {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.95, delay: 1.46, ease: EASE } },
   },
-  badge: {
-    hidden: { opacity: 0, scale: 0.72, rotate: -14 },
-    show: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: { duration: 1.1, delay: 1.52, ease: EASE },
-    },
+  signature: {
+    hidden: { opacity: 0, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 1, delay: 1.52, ease: EASE } },
   },
   cue: {
     hidden: { opacity: 0, y: 14 },
-    show: { opacity: 1, y: 0, transition: { duration: 1, delay: 1.78, ease: EASE } },
+    show: { opacity: 1, y: 0, transition: { duration: 1, delay: 1.74, ease: EASE } },
   },
-});
+  index: {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { duration: 1.1, delay: 1.9, ease: EASE } },
+  },
+};
 
-const SENTENCES = [
-  'Reconnect with your inner self.',
-  'Release what no longer serves you.',
-  'Discover the possibilities of a more conscious, fulfilling life.',
+const KICKER_WORDS = ['Healer', 'Coach', 'Mentor'];
+
+const TITLE_LINES = [
+  { text: 'Transform' },
+  { text: 'with', connector: true },
+  { text: 'Shanthi' },
+];
+
+const LEDE_LINES = [
+  'Find your way back to yourself',
+  'through a journey of healing, self-discovery and personal transformation.',
 ];
 
 export default function Hero({ onBook, ready = true }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
-  const desktop = useMedia('(min-width: 1001px)');
 
   // Scroll-linked parallax
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -98,6 +110,7 @@ export default function Hero({ onBook, ready = true }) {
   const bgPX = useTransform(smx, [-1, 1], ['-12px', '12px']);
   const bgPY = useTransform(smy, [-1, 1], ['-8px', '8px']);
   const portraitPX = useTransform(smx, [-1, 1], ['8px', '-8px']);
+  const portraitPY = useTransform(smy, [-1, 1], ['6px', '-6px']);
 
   const handleMove = useCallback(
     (e) => {
@@ -115,17 +128,9 @@ export default function Hero({ onBook, ready = true }) {
     document.querySelector('#approach')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const arch = desktop ? ' round 999px 999px 0 0' : '';
-  const v = makeVariants(arch);
   const state = reduce ? 'show' : ready ? 'show' : 'hidden';
   const initial = reduce ? false : 'hidden';
-  const title = 'Your Journey Back to Yourself Begins Here.';
-
-  const lines = [
-    { text: 'Your Journey' },
-    { text: 'Back to ', tail: 'Yourself' },
-    { text: 'Begins Here.' },
-  ];
+  const title = 'Transform with Shanthi';
 
   return (
     <section
@@ -172,147 +177,151 @@ export default function Hero({ onBook, ready = true }) {
         aria-hidden="true"
       />
 
-      <div className="hero__inner">
-        {/* ——— Editorial copy ——— */}
-        <motion.div
-          className="hero__copy"
-          style={reduce ? undefined : { y: copyY, opacity: copyFade }}
-        >
-          {/* Brand signature */}
-          <motion.div className="hero__brand" initial={initial} animate={state} variants={v.brand}>
-            <span className="hero__brand-name">Shanthi Akula</span>
-            <span className="hero__brand-roles">
-              <span>Hypnotherapist</span>
-              <i aria-hidden="true" />
-              <span>Life Mastery Coach</span>
-              <i aria-hidden="true" />
-              <span>Regression Therapist</span>
-            </span>
-          </motion.div>
+      {/* ——— 2 · Editorial copy ——— */}
+      <motion.div
+        className="hero__copy"
+        style={reduce ? undefined : { y: copyY, opacity: copyFade }}
+      >
+        {/* Kicker — 01 · Healer · Coach · Mentor */}
+        <motion.p className="hero__kicker" initial={initial} animate={state} variants={v.kicker}>
+          {KICKER_WORDS.map((word, i) => (
+            <Fragment key={word}>
+              {i === 0 && <span className="hero__kicker-index">01</span>}
+              <span className="hero__kicker-word">{word}</span>
+              {i < KICKER_WORDS.length - 1 && (
+                <i className="hero__kicker-sep" aria-hidden="true">
+                  ·
+                </i>
+              )}
+            </Fragment>
+          ))}
+        </motion.p>
 
-          {/* Headline — progressive line reveal */}
-          <h1 className="hero__title" aria-label={title}>
-            {lines.map((line, i) => (
-              <span className="hero__line" key={i} aria-hidden="true">
-                <motion.span
-                  className="hero__line-inner"
-                  initial={initial}
-                  animate={state}
-                  variants={v.line(i)}
-                >
-                  {line.text}
-                  {line.tail && <span className="serif-i">{line.tail}</span>}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          {/* Supporting copy */}
-          <p className="hero__lede">
-            {SENTENCES.map((s, i) => (
+        {/* Headline — masked line reveal: Transform / with / Shanthi */}
+        <h1 className="hero__title" aria-label={title}>
+          {TITLE_LINES.map((line, i) => (
+            <span
+              className={`hero__line${line.connector ? ' hero__line--connector' : ''}`}
+              key={line.text}
+              aria-hidden="true"
+            >
               <motion.span
-                className="hero__lede-line"
-                key={s}
+                className="hero__line-inner"
                 initial={initial}
                 animate={state}
-                variants={v.lede(i)}
+                variants={v.line(i)}
               >
-                {s}
+                {line.text}
               </motion.span>
-            ))}
-          </p>
-
-          {/* Calls to action */}
-          <motion.div className="hero__cta" initial={initial} animate={state} variants={v.cta}>
-            <button className="btn btn--gold hero__cta-primary" onClick={onBook} type="button">
-              Book a Free Clarity Call
-              <span className="btn__arrow" aria-hidden="true">
-                <ArrowRight size={15} />
-              </span>
-            </button>
-            <a className="btn btn--ghost hero__cta-secondary" href="#approach" onClick={goExplore}>
-              Explore My Approach
-            </a>
-            <a className="hero__cta-link" href="#approach" onClick={goExplore}>
-              Explore My Approach
-              <span aria-hidden="true">
-                <ArrowRight size={14} />
-              </span>
-            </a>
-          </motion.div>
-        </motion.div>
-
-        {/* ——— 2 · Portrait, fused with the landscape ——— */}
-        <motion.div
-          className="hero__figure"
-          style={reduce ? undefined : { y: figureY, opacity: figureFade }}
-        >
-          <span className="hero__halo" aria-hidden="true" />
-          <span className="hero__figure-rule" aria-hidden="true" />
-
-          <motion.div
-            className="hero__portrait-clip"
-            initial={initial}
-            animate={state}
-            variants={v.portraitClip}
-          >
-            <motion.div className="hero__portrait">
-              <motion.img
-                className="hero__portrait-img"
-                src="/images/photos/shanthi-hero.webp"
-                alt="Shanthi Akula smiling warmly, dressed in emerald green"
-                fetchpriority="high"
-                initial={initial}
-                animate={state}
-                variants={v.portraitImg}
-                style={reduce ? undefined : { x: portraitPX }}
-              />
-              <span className="hero__portrait-tone" aria-hidden="true" />
-            </motion.div>
-            <span className="hero__portrait-shade" aria-hidden="true" />
-          </motion.div>
-
-          {/* Rotating seal */}
-          <motion.div
-            className="hero__badge"
-            initial={initial}
-            animate={state}
-            variants={v.badge}
-            aria-hidden="true"
-          >
-            <svg className="hero__badge-ring" viewBox="0 0 120 120">
-              <defs>
-                <path id="heroBadgePath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-              </defs>
-              <text>
-                <textPath href="#heroBadgePath" startOffset="0%">
-                  Healing · Empowerment · Growth · Healing · Empowerment ·
-                </textPath>
-              </text>
-            </svg>
-            <span className="hero__badge-core">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
-                <path d="M12 3c.8 4.8 2.4 6.4 7.2 7.2-4.8.8-6.4 2.4-7.2 7.2-.8-4.8-2.4-6.4-7.2-7.2C9.6 9.4 11.2 7.8 12 3Z" />
-              </svg>
             </span>
-          </motion.div>
-        </motion.div>
-      </div>
+          ))}
+        </h1>
 
-      {/* ——— 6 · Scroll invitation ——— */}
+        {/* Manifesto */}
+        <motion.p
+          className="hero__manifesto"
+          initial={initial}
+          animate={state}
+          variants={v.manifesto}
+        >
+          Beyond healing. Beyond transformation. Back to yourself.
+        </motion.p>
+
+        {/* Supporting copy */}
+        <p className="hero__lede">
+          {LEDE_LINES.map((s, i) => (
+            <motion.span
+              className="hero__lede-line"
+              key={s}
+              initial={initial}
+              animate={state}
+              variants={v.lede(i)}
+            >
+              {s}
+            </motion.span>
+          ))}
+        </p>
+
+        {/* Calls to action */}
+        <motion.div className="hero__cta" initial={initial} animate={state} variants={v.cta}>
+          <button className="btn btn--light hero__cta-primary" onClick={onBook} type="button">
+            Book a Free Clarity Call
+            <span className="btn__arrow" aria-hidden="true">
+              <ArrowRight size={15} />
+            </span>
+          </button>
+          <a className="hero__cta-link" href="#approach" onClick={goExplore}>
+            Explore My Approach
+            <span aria-hidden="true">
+              <ArrowRight size={14} />
+            </span>
+          </a>
+        </motion.div>
+      </motion.div>
+
+      {/* ——— 3 · Portrait, fused with the landscape ——— */}
+      <motion.div
+        className="hero__figure"
+        style={reduce ? undefined : { y: figureY, opacity: figureFade }}
+      >
+        <span className="hero__halo" aria-hidden="true" />
+
+        <motion.div
+          className="hero__portrait-clip"
+          initial={initial}
+          animate={state}
+          variants={v.portraitClip}
+        >
+          <span className="hero__figure-frame" aria-hidden="true" />
+          <div className="hero__portrait-stage">
+            <motion.img
+              className="hero__portrait-img"
+              src="/images/photos/shanthi-hero.webp"
+              alt="Shanthi Akula smiling warmly, dressed in emerald green"
+              fetchpriority="high"
+              initial={initial}
+              animate={state}
+              variants={v.portraitImg}
+              style={reduce ? undefined : { x: portraitPX, y: portraitPY }}
+            />
+            <span className="hero__portrait-edge" aria-hidden="true" />
+            <motion.div
+              className="hero__signature"
+              initial={initial}
+              animate={state}
+              variants={v.signature}
+            >
+              <span className="hero__signature-name">Shanthi Akula</span>
+              <small>Healer · Coach · Mentor</small>
+            </motion.div>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* ——— 4 · Bottom cues ——— */}
       <motion.a
         className="hero__scroll"
         href="#philosophy"
         initial={initial}
         animate={state}
         variants={v.cue}
-        aria-label="Scroll to explore"
+        aria-label="Scroll to discover"
       >
-        <span>Scroll to explore</span>
+        <span>Scroll to discover</span>
         <span className="hero__scroll-line" aria-hidden="true">
           <span />
         </span>
       </motion.a>
+
+      <motion.span
+        className="hero__index"
+        initial={initial}
+        animate={state}
+        variants={v.index}
+        aria-hidden="true"
+      >
+        01 / A Journey Inward
+      </motion.span>
     </section>
   );
 }
