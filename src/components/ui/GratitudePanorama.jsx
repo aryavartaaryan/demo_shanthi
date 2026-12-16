@@ -9,15 +9,15 @@ import Reveal from './Reveal';
  */
 const SLIDES = [
   {
-    id: 'stars',
-    src: '/images/nature/gratitude-stars.webp',
-    alt: 'A starry night sky arching above dark mountain ridges',
+    id: 'valley',
+    src: '/images/nature/gratitude-valley.webp',
+    alt: 'Warm hazy dawn light over vast layered mountain valleys',
     line: 'For the mystery that holds us.',
   },
   {
-    id: 'blossom',
-    src: '/images/nature/gratitude-blossom.webp',
-    alt: 'Cherry blossom branches in soft pastel morning light',
+    id: 'wheat',
+    src: '/images/nature/gratitude-wheat.webp',
+    alt: 'A sunlit wheat field with golden dust drifting through warm air',
     line: 'For second springs, and beginning again.',
   },
   {
@@ -27,9 +27,9 @@ const SLIDES = [
     line: 'For the small, everyday beauties.',
   },
   {
-    id: 'aurora',
-    src: '/images/nature/gratitude-aurora.webp',
-    alt: 'Northern lights reflected in a still mountain lake',
+    id: 'sunbeams',
+    src: '/images/nature/gratitude-sunbeams.webp',
+    alt: 'Dusty golden sunbeams streaming through tall quiet forest trees',
     line: 'For wonder that leaves us speechless.',
   },
 ];

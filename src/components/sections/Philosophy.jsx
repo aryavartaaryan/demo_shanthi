@@ -6,21 +6,21 @@ import GratitudePanorama from '../ui/GratitudePanorama';
 
 const GRATITUDE_COLLECTION = [
   {
-    id: 'moon',
-    src: '/images/nature/gratitude-moon.webp',
-    alt: 'A luminous full moon above a calm silver lake',
+    id: 'dawndust',
+    src: '/images/nature/gratitude-dawndust.webp',
+    alt: 'Layered rolling hills fading into warm dusty dawn gold',
     line: 'For the quiet that restores us.',
   },
   {
-    id: 'mist',
-    src: '/images/nature/gratitude-mist.webp',
-    alt: 'Dawn mist rolling over layered pine forest hills',
+    id: 'valleymist',
+    src: '/images/nature/gratitude-valleymist.webp',
+    alt: 'Warm sunrise mist drifting over a quiet pine valley',
     line: 'For the softness of new mornings.',
   },
   {
-    id: 'wave',
-    src: '/images/nature/gratitude-wave.webp',
-    alt: 'Golden sunrise light glowing through a curling ocean wave',
+    id: 'grasses',
+    src: '/images/nature/gratitude-grasses.webp',
+    alt: 'Tall golden grasses swaying in warm dusty sunset light',
     line: 'For courage that keeps returning.',
   },
   {
