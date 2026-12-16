@@ -47,7 +47,7 @@ export default function App() {
       <Navigation onBook={openBooking} onOpenProgramme={openProgramme} />
 
       <main id="main">
-        <Hero onBook={openBooking} ready={introDone} />
+        <Hero onOpenStory={() => setStoryOpen(true)} ready={introDone} />
         <Philosophy />
         <MeetShanthi onOpenStory={() => setStoryOpen(true)} onBook={openBooking} />
         <Programmes onOpenProgramme={openProgramme} onBook={openBooking} />

@@ -1097,6 +1097,24 @@ ol {
   transform: translateY(-2px);
   box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.55);
 }
+.hero .btn--ghost {
+  background: rgba(248, 245, 239, 0.05);
+  color: var(--ivory);
+  border-color: rgba(255, 255, 255, 0.38);
+  border-radius: 0;
+  min-height: 3.5rem;
+  padding: 0.95rem 1.45rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  box-shadow: none;
+}
+.hero .btn--ghost:hover {
+  border-color: var(--champagne);
+  color: var(--champagne-soft);
+  background: rgba(248, 245, 239, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.55);
+}
 .hero__cta-link {
   display: inline-flex;
   align-items: center;
@@ -1376,11 +1394,11 @@ ol {
     font-size: 0.6rem;
     letter-spacing: 0.1em;
   }
-  .hero__cta-link {
-    font-size: 0.58rem;
-    letter-spacing: 0.09em;
-    min-height: 2.8rem;
-    padding-bottom: 0.35rem;
+  .hero .btn--ghost {
+    min-height: 3.15rem;
+    padding: 0.85rem 1.05rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
   }
   .hero__figure {
     position: relative;
@@ -1642,6 +1660,9 @@ ol {
   align-items: center;
 }
 .meet__visual {
+  position: relative;
+}
+.meet__collage {
   position: relative;
   padding-bottom: clamp(48px, 6vw, 84px);
 }
@@ -3915,9 +3936,17 @@ ol {
   .meet__roles {
     grid-template-columns: 1fr;
   }
+  /* On phones the badge text wraps tall and wide, so an absolutely placed
+     badge slices through the smaller photo. Stack it below the collage
+     instead — photos stay crisp, badge reads as its own banner. */
+  .meet__collage {
+    padding-bottom: 0;
+  }
   .meet__badge {
-    left: 0;
-    bottom: 0;
+    position: static;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 14px;
     padding: 11px 14px;
   }
   .meet__quote {
