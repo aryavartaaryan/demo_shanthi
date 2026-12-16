@@ -4,12 +4,76 @@ import ScrollWords from '../ui/ScrollWords';
 import ParallaxImg from '../ui/ParallaxImg';
 import GratitudePanorama from '../ui/GratitudePanorama';
 
+const GRATITUDE_COLLECTION = [
+  {
+    id: 'moon',
+    src: '/images/nature/gratitude-moon.webp',
+    alt: 'A luminous full moon above a calm silver lake',
+    line: 'For the quiet that restores us.',
+  },
+  {
+    id: 'mist',
+    src: '/images/nature/gratitude-mist.webp',
+    alt: 'Dawn mist rolling over layered pine forest hills',
+    line: 'For the softness of new mornings.',
+  },
+  {
+    id: 'wave',
+    src: '/images/nature/gratitude-wave.webp',
+    alt: 'Golden sunrise light glowing through a curling ocean wave',
+    line: 'For courage that keeps returning.',
+  },
+  {
+    id: 'leaves',
+    src: '/images/nature/gratitude-leaves.webp',
+    alt: 'Golden sunbeams streaming through autumn leaves',
+    line: 'For the seasons that shape us.',
+  },
+];
+
 export default function Philosophy() {
   return (
     <section id="philosophy" className="philosophy" aria-label="The philosophy behind Shanthi's work">
       {/* Gratitude panorama — one wide frame below the hero,
           sliding through nature imagery with a thank-you each */}
       <GratitudePanorama />
+
+      {/* The Gratitude Collection — a living series of nature thank-yous */}
+      <div className="gratitude__collection container">
+        <Reveal className="gratitude__collection-head">
+          <span className="eyebrow">The Gratitude Collection</span>
+          <p className="gratitude__collection-lede">
+            A living series of thank-yous — nature's quiet reminders of everything
+            worth pausing for.
+          </p>
+        </Reveal>
+        <div className="gratitude__series">
+          {GRATITUDE_COLLECTION.map((c, i) => (
+            <Reveal
+              key={c.id}
+              variant="up"
+              delay={i * 0.09}
+              className={`gratitude__series-cell${i % 2 ? ' is-offset' : ''}`}
+            >
+              <figure>
+                <div className="gratitude__series-media">
+                  <ParallaxImg
+                    src={c.src}
+                    alt={c.alt}
+                    strength={2}
+                    position="50% 50%"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span className="gratitude__for">N° 0{i + 1} · Gratitude</span>
+                  <span className="gratitude__series-line">{c.line}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
 
       <div className="container">
         <div className="philosophy__head">

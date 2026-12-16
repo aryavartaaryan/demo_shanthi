@@ -85,7 +85,11 @@ export default function GratitudePanorama() {
         >
           <img src={s.src} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} />
           <figcaption>
-            <span className="gratitude__for">Gratitude</span>
+            <span className="gratitude__for">
+              <span className="gratitude__rule" aria-hidden="true" />
+              Gratitude
+              <span className="gratitude__rule" aria-hidden="true" />
+            </span>
             <span className="gratitude__line">{s.line}</span>
           </figcaption>
         </figure>
