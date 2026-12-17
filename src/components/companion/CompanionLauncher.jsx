@@ -59,7 +59,7 @@ export default function CompanionLauncher() {
           >
             <span className="comp-hint__dot" aria-hidden="true" />
             <span>
-              <em>Your Life Transformer Companion</em>
+              <em>Your Life Transformer Friend</em>
               A gentle place to explore your questions
             </span>
           </motion.button>
@@ -69,7 +69,7 @@ export default function CompanionLauncher() {
       <motion.button
         type="button"
         className="comp-launcher"
-        aria-label="Open Pranav, your Life Transformer Companion"
+        aria-label="Open Pranav, your Life Transformer Friend"
         onClick={() => setOpen(!open)}
         initial={reduce ? false : { scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
