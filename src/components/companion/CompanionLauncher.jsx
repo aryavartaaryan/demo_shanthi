@@ -33,7 +33,7 @@ export default function CompanionLauncher() {
     const hide = setTimeout(() => {
       setHint(false);
       sessionStorage.setItem('sa-companion-hinted', '1');
-    }, 5000);
+    }, 3500); // 70% of the original 5s tease — seen, never lingering
     return () => clearTimeout(hide);
   }, [hint]);
 

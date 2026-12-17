@@ -20,8 +20,8 @@
   --forest-deep: #3a260f;
   --forest-night: #241706;
 
-  --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
-  --sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Times New Roman', Georgia, serif;
+  --sans: 'Lato', 'Lato Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-luxe: cubic-bezier(0.76, 0, 0.24, 1);
