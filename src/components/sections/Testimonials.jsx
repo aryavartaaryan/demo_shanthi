@@ -8,7 +8,7 @@ import { EASE } from '../../lib/motion';
 
 const DWELL = 11; // seconds per testimonial (auto-advance)
 
-export default function Testimonials() {
+export default function Testimonials({ onBook }) {
   const [[index, dir], setIndex] = useState([0, 0]);
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(0); // bumps on resume so the dwell line restarts with the timer
@@ -70,23 +70,30 @@ export default function Testimonials() {
         </div>
 
         <div className="testimonials__grid">
+          {/* — Image side: Shanthi's moment, with the site's signature opening reveal — */}
           <div className="testimonials__side">
-            <Reveal variant="clip" duration={1.2} className="testimonials__side-img" as="figure">
-              <img
-                src="/images/photos/shanthi-honour.webp"
-                alt="Shanthi Akula receiving a recognition plaque at a professional event"
+            <Reveal variant="clip" duration={1.25} amount={0.28} className="testimonials__side-img" as="figure">
+              <motion.img
+                src="/images/photos/shanthi-gratitude-moment.webp"
+                alt="Shanthi Akula receiving a recognition plaque at a professional ceremony"
                 loading="lazy"
+                initial={reduce ? false : { scale: 1.08 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 1.8, ease: EASE }}
               />
-              <figcaption>A life given back to others</figcaption>
+              <figcaption>A moment of gratitude</figcaption>
             </Reveal>
 
-            <Reveal delay={0.1} className="testimonials__nav">
-              <button className="testi-arrow" onClick={() => paginate(-1)} aria-label="Previous testimonial" type="button">
-                <ArrowLeft size={17} />
-              </button>
-              <button className="testi-arrow" onClick={() => paginate(1)} aria-label="Next testimonial" type="button">
-                <ArrowRight size={17} />
-              </button>
+            <Reveal delay={0.12} className="testimonials__nav">
+              <div className="testimonials__arrows">
+                <button className="testi-arrow" onClick={() => paginate(-1)} aria-label="Previous testimonial" type="button">
+                  <ArrowLeft size={17} />
+                </button>
+                <button className="testi-arrow" onClick={() => paginate(1)} aria-label="Next testimonial" type="button">
+                  <ArrowRight size={17} />
+                </button>
+              </div>
               <span className="testi-counter" aria-live="polite">
                 <strong className="testi-counter__num">
                   <motion.span
@@ -98,19 +105,14 @@ export default function Testimonials() {
                     0{index + 1}
                   </motion.span>
                 </strong>{' '}
-                / 0{testimonials.length}
+                <span className="testi-counter__total">/ 0{testimonials.length}</span>
               </span>
-            </Reveal>
-
-            <Reveal delay={0.16} className="testimonials__policy">
-              <em>Real words, shared with permission.</em> These reflections are published
-              exactly as written by clients on Shanthi's existing practice website. Every
-              journey is personal — individual experiences are not typical or assured results.
             </Reveal>
           </div>
 
+          {/* — Quote side — */}
           <div
-            style={{ position: 'relative' }}
+            className="testimonials__quote"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => {
               setPaused(false);
@@ -127,13 +129,12 @@ export default function Testimonials() {
               <div className="testi-card__stage">
                 <div className="testi-card__ghost" aria-hidden="true">
                   <div>
-                    <span className="testi-card__tag">{tallest.context}</span>
-                    <blockquote style={{ marginTop: 20 }}>“{tallest.text}”</blockquote>
+                    <span className="testi-card__tag">{tallest.pill || tallest.context}</span>
+                    <blockquote style={{ marginTop: 26 }}>“{tallest.text}”</blockquote>
                   </div>
                   <div className="testi-card__foot">
-                    <span className="testi-card__avatar">{tallest.initials}</span>
                     <span className="testi-card__who">
-                      <strong>{tallest.name}</strong>
+                      <strong>— {tallest.name}</strong>
                       <span>{tallest.location}</span>
                     </span>
                   </div>
@@ -149,13 +150,12 @@ export default function Testimonials() {
                     className="testi-card__slide"
                   >
                     <motion.div variants={child}>
-                      <span className="testi-card__tag">{t.context}</span>
-                      <blockquote style={{ marginTop: 20 }}>“{t.text}”</blockquote>
+                      <span className="testi-card__tag">{t.pill || t.context}</span>
+                      <blockquote style={{ marginTop: 26 }}>“{t.text}”</blockquote>
                     </motion.div>
                     <motion.div className="testi-card__foot" variants={child}>
-                      <span className="testi-card__avatar" aria-hidden="true">{t.initials}</span>
                       <span className="testi-card__who">
-                        <strong>{t.name}</strong>
+                        <strong>— {t.name}</strong>
                         <span>{t.location}</span>
                       </span>
                     </motion.div>
@@ -163,7 +163,7 @@ export default function Testimonials() {
                 </AnimatePresence>
               </div>
 
-              {/* Dwell line — quietly shows the time until the next quote */}
+              {/* Dwell line quietly shows the time until the next quote */}
               {!reduce && (
                 <span
                   key={`dwell-${index}-${cycle}`}
@@ -174,37 +174,24 @@ export default function Testimonials() {
               )}
             </Reveal>
 
-            <div className="testi-tabs" role="tablist" aria-label="Choose a testimonial">
-              {testimonials.map((item, i) => {
-                const active = i === index;
-                return (
-                  <button
-                    key={item.name}
-                    role="tab"
-                    aria-selected={active}
-                    className={`testi-tab ${active ? 'is-active' : ''}`}
-                    onClick={() => setIndex([i, i > index ? 1 : -1])}
-                    type="button"
-                  >
-                    {active && (
-                      reduce ? (
-                        <span className="testi-tab__pill" aria-hidden="true" />
-                      ) : (
-                        <motion.span
-                          layoutId="testiPill"
-                          className="testi-tab__pill"
-                          aria-hidden="true"
-                          transition={{ duration: 0.55, ease: EASE }}
-                        />
-                      )
-                    )}
-                    {item.name} · {item.location}
-                  </button>
-                );
-              })}
-            </div>
+            <Reveal delay={0.14} className="testi-cta-row">
+              <em className="testi-cta-row__line">Every journey is personal.</em>
+              <button className="btn-free-call" type="button" onClick={onBook}>
+                <span className="btn-free-call__dot" aria-hidden="true" />
+                Free Clarity Call
+                <span className="btn__arrow" aria-hidden="true">
+                  <ArrowRight size={14} />
+                </span>
+              </button>
+            </Reveal>
           </div>
         </div>
+
+        <p className="testimonials__policy">
+          <em>Real words, shared with permission.</em> These reflections are published
+          exactly as written by clients on Shanthi's existing practice website. Every
+          journey is personal — individual experiences are not typical or assured results.
+        </p>
 
         {/* Video stories — clearly marked placeholder until genuine videos are supplied */}
         <Reveal className="video-tile" delay={0.1}>
