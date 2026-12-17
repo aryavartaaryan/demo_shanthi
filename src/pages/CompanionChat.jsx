@@ -18,13 +18,13 @@ export default function CompanionChat({ onBook, onOpenProgramme }) {
 
   return (
     <div className="chat-page">
-      <section className="chat-hero" aria-label="Your Life Transformer Companion">
+      <section className="chat-hero" aria-label="Your Life Transformer Friend">
         <div className="chat-hero__ornament" aria-hidden="true">
           <CompanionFace size={120} className="comp-face--frame" />
         </div>
         <div className="container chat-hero__inner">
           <Reveal>
-            <span className="eyebrow">Pranav · Your Life Transformer Companion</span>
+            <span className="eyebrow">Pranav · Your Life Transformer Friend</span>
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="chat-hero__title">
