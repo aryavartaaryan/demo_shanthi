@@ -18,13 +18,13 @@ export default function CompanionChat({ onBook, onOpenProgramme }) {
 
   return (
     <div className="chat-page">
-      <section className="chat-hero" aria-label="Your Transformation Companion">
+      <section className="chat-hero" aria-label="Your Life Transformer Companion">
         <div className="chat-hero__ornament" aria-hidden="true">
           <CompanionFace size={120} className="comp-face--frame" />
         </div>
         <div className="container chat-hero__inner">
           <Reveal>
-            <span className="eyebrow">Pranav · Your Transformation Companion</span>
+            <span className="eyebrow">Pranav · Your Life Transformer Companion</span>
           </Reveal>
           <Reveal delay={0.1}>
             <h1 className="chat-hero__title">
@@ -40,7 +40,7 @@ export default function CompanionChat({ onBook, onOpenProgramme }) {
           <Reveal delay={0.28}>
             <p className="chat-hero__note">
               A private, unhurried space — simulated demonstration responses for now, with a
-              real AI companion on the horizon. Your words stay in this session only.
+              a fully live Pranav on the horizon. Your words stay in this session only.
             </p>
           </Reveal>
         </div>
