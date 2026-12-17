@@ -59,8 +59,8 @@ export default function CompanionLauncher() {
           >
             <span className="comp-hint__dot" aria-hidden="true" />
             <span>
-              <em>Your Life Transformer Friend</em>
-              A gentle place to explore your questions
+              <em>Hi, I am Pranav — your Life Transformer Companion and friend</em>
+              Feel free to chat or talk with me… I’m right here.
             </span>
           </motion.button>
         )}
