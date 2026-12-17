@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Lotus, Menu } from '../ui/Icons';
 import MegaMenu from './MegaMenu';
 import MobileMenu from './MobileMenu';
 import { EASE } from '../../lib/motion';
+import { goSection } from '../../lib/router';
 
 const SECTION_IDS = sectionIds;
 
@@ -51,8 +52,7 @@ export default function Navigation({ onBook, onOpenProgramme }) {
   const go = (e, href) => {
     e.preventDefault();
     setMegaOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goSection(e, href);
   };
 
   const handleProgramme = (id) => {

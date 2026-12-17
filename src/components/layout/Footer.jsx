@@ -2,14 +2,18 @@ import { programmes, navLinks, booking, brand } from '../../data/content';
 import Reveal from '../ui/Reveal';
 import ParallaxImg from '../ui/ParallaxImg';
 import { ArrowUp, Instagram, Mail, Lotus } from '../ui/Icons';
+import { goSection } from '../../lib/router';
 
 export default function Footer({ onBook, onOpenProgramme }) {
   const year = new Date().getFullYear();
-  const quick = navLinks.filter((l) => !l.mega);
+  const quick = [
+    ...navLinks.filter((l) => !l.mega),
+    { label: 'Discover Your Path', href: '/discover-your-path' },
+  ];
 
   const go = (e, href) => {
     e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    goSection(e, href);
   };
 
   return (

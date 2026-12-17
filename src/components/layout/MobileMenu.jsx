@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { programmes, navLinks, booking } from '../../data/content';
 import { ArrowRight, Close, ChevronDown, Instagram, Mail, Lotus } from '../ui/Icons';
+import { goSection } from '../../lib/router';
 
 const listVariants = {
   hidden: {},
@@ -28,10 +29,7 @@ export default function MobileMenu({ open, onClose, onBook, onProgramme }) {
 
   const go = (href) => {
     onClose();
-    setTimeout(() => {
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 300);
+    setTimeout(() => goSection(null, href), 300);
   };
 
   return (
@@ -146,6 +144,18 @@ export default function MobileMenu({ open, onClose, onBook, onProgramme }) {
               )
             )}
           </motion.nav>
+
+          <motion.button
+            className="mobile-menu__discover"
+            type="button"
+            onClick={() => go('/discover-your-path')}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.36, duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+          >
+            <em>Not sure where to begin?</em>
+            Discover Your Path
+          </motion.button>
 
           <motion.div
             className="mobile-menu__foot"

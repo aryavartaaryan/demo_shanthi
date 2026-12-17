@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { programmes } from '../../data/content';
 import { ArrowRight } from '../ui/Icons';
 import { EASE, EASE_LUXE } from '../../lib/motion';
+import { navigate } from '../../lib/router';
 
 /* The menu opens as a soft curtain: the panel unfolds from its top edge,
    the featured image settles in with a slow zoom, and the list items
@@ -113,6 +114,20 @@ export default function MegaMenu({ onStay, onLeave, onProgramme }) {
               onClick={() => onProgramme(featured.id)}
             >
               Start with Inner Child Healing
+              <span className="link-line__arrow">
+                <ArrowRight size={13} />
+              </span>
+            </button>
+            <button
+              type="button"
+              className="mega__discover"
+              onClick={() => {
+                onLeave?.();
+                navigate('/discover-your-path');
+              }}
+            >
+              <span>Not sure where to begin?</span>
+              Discover Your Path
               <span className="link-line__arrow">
                 <ArrowRight size={13} />
               </span>
