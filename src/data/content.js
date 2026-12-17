@@ -271,6 +271,7 @@ export const testimonials = [
     location: 'Pondicherry',
     initials: 'VK',
     context: 'Narcissistic abuse recovery',
+    pill: 'Boundaries with a narcissistic family dynamic',
     text: 'I am immensely grateful for the invaluable support I received from Shanthi while navigating complex property issues with my narcissistic brother. The challenges seemed insurmountable, and the emotional toll was overwhelming, but she provided a steady anchor throughout the process. The guidance and strategies offered by her were not only effective but tailored to my specific situation. She equipped me with the tools needed to set boundaries, communicate assertively, and protect my well-being amidst the challenging circumstances.',
   },
   {

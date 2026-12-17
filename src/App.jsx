@@ -53,7 +53,7 @@ export default function App() {
         <Programmes onOpenProgramme={openProgramme} onBook={openBooking} />
         <Interlude />
         <Approach />
-        <Testimonials />
+        <Testimonials onBook={openBooking} />
         <GroupSessions onExplore={() => setGroupsOpen(true)} onBook={openBooking} />
         <ClarityCall onBook={openBooking} />
       </main>
