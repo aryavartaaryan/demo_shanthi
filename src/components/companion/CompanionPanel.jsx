@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCompanion } from './CompanionContext';
+import MoreQuestions from './MoreQuestions';
 import { CompanionFace } from './CompanionLauncher';
 import { STARTERS } from '../../lib/companion';
 import { programmes, booking } from '../../data/content';
@@ -212,7 +213,7 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
                   {m.cta && <ConversionBlock onBook={onBook} />}
                   {m.showStarters && (
                     <div className="comp-starters">
-                      {STARTERS.map((s, i) => (
+                      {STARTERS.slice(0, 3).map((s, i) => (
                         <motion.button
                           key={s.id}
                           type="button"
@@ -237,6 +238,7 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
                       ))}
                     </div>
                   )}
+                  {(m.showStarters || m.more) && <MoreQuestions onPick={sendStarter} />}
                 </div>
               </motion.div>
             ))}
