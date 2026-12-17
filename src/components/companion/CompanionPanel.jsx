@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCompanion } from './CompanionContext';
-import { CompanionMark } from './CompanionLauncher';
+import { CompanionFace } from './CompanionLauncher';
 import { STARTERS } from '../../lib/companion';
 import { programmes, booking } from '../../data/content';
 import { goSection, navigate } from '../../lib/router';
@@ -78,7 +78,7 @@ function TypingBubble() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35, ease: EASE }}
     >
-      <span className="comp-msg__avatar" aria-hidden="true"><CompanionMark size={17} /></span>
+      <CompanionFace size={30} className="comp-msg__avatar" />
       <div className="comp-bubble comp-bubble--typing" aria-label="Companion is typing">
         <i /><i /><i />
       </div>
@@ -138,7 +138,7 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
     <div className={`comp-panel comp-panel--${variant}`}>
       {/* Header */}
       <header className="comp-head">
-        <span className="comp-head__mark" aria-hidden="true"><CompanionMark size={21} /></span>
+        <CompanionFace size={38} className="comp-head__mark" />
         <div className="comp-head__id">
           <strong>Pranav</strong>
           <span>Your Transformation Companion</span>
@@ -188,7 +188,7 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
                 transition={{ duration: 0.45, ease: EASE }}
               >
                 {m.role !== 'user' && (
-                  <span className="comp-msg__avatar" aria-hidden="true"><CompanionMark size={17} /></span>
+                  <CompanionFace size={30} className="comp-msg__avatar" />
                 )}
                 <div className={`comp-bubble ${m.role === 'user' ? 'comp-bubble--user' : ''}`}>
                   {m.text.split('\n\n').map((para, i) => (

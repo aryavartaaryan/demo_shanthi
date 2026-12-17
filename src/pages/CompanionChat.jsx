@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Reveal from '../components/ui/Reveal';
 import CompanionPanel from '../components/companion/CompanionPanel';
-import { CompanionMark } from '../components/companion/CompanionLauncher';
+import { CompanionFace } from '../components/companion/CompanionLauncher';
 import { useCompanion } from '../components/companion/CompanionContext';
 import { TOPICS, STARTERS } from '../lib/companion';
 import { goSection } from '../lib/router';
@@ -20,7 +20,7 @@ export default function CompanionChat({ onBook, onOpenProgramme }) {
     <div className="chat-page">
       <section className="chat-hero" aria-label="Your Transformation Companion">
         <div className="chat-hero__ornament" aria-hidden="true">
-          <CompanionMark size={120} />
+          <CompanionFace size={120} className="comp-face--frame" />
         </div>
         <div className="container chat-hero__inner">
           <Reveal>
