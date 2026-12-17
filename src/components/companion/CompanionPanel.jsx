@@ -141,7 +141,7 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
         <CompanionFace size={38} className="comp-head__mark" />
         <div className="comp-head__id">
           <strong>Pranav</strong>
-          <span>Your Transformation Companion</span>
+          <span>Your Life Transformer Companion</span>
         </div>
         <div className="comp-head__tools">
           <button type="button" className="comp-iconbtn" aria-label="Clear conversation" onClick={clear} title="Clear conversation">
@@ -252,14 +252,14 @@ export default function CompanionPanel({ variant = 'panel', onBook, onOpenProgra
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Share what’s on your mind…"
-          aria-label="Message Pranav, your Transformation Companion"
+          aria-label="Message Pranav, your Life Transformer Companion"
         />
         <button type="submit" className="comp-send" aria-label="Send message" disabled={!draft.trim()}>
           <ArrowRight size={16} />
         </button>
       </form>
       <p className="comp-fineprint">
-        Simulated demonstration responses — never clinical advice. A real AI companion will
+        Simulated demonstration responses — never clinical advice. A live Pranav will
         replace this later. <button type="button" onClick={(e) => goSection(e, '/discover-your-path#faq')}>Explore the FAQ</button>
         {' · '}
         <button type="button" onClick={onBook}>Book a free clarity call</button>

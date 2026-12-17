@@ -1,5 +1,5 @@
 /**
- * Your Transformation Companion — demonstration conversation engine.
+ * Your Life Transformer Companion — demonstration conversation engine.
  *
  * UI-first: responses are rule-based simulations drawn from the site's
  * approved content. The contract is deliberately AI-shaped — swap
@@ -17,7 +17,7 @@
 import { programmes } from '../data/content';
 
 export const COMPANION_NAME = 'Pranav';
-export const COMPANION_ROLE = 'Your Transformation Companion';
+export const COMPANION_ROLE = 'Your Life Transformer Companion';
 
 export const STARTERS = [
   { id: 'understand-self', label: 'I want to understand myself better.' },
@@ -43,7 +43,7 @@ const prog = (id) => programmes.find((p) => p.id === id);
 const FLOWS = {
   greeting: {
     text:
-      'Hello, I’m Pranav — your companion and friend for this journey. Welcome. I can help you explore Shanthi’s approach, therapies and programmes, or find a helpful next step. What would you like to understand today?',
+      'I am Pranav, your life transformer companion — and a friend on this journey. Welcome. I can help you explore Shanthi’s approach, therapies and programmes, or find a helpful next step. What would you like to understand today?',
     quick: STARTERS.slice(0, 3).map((s) => s.label),
   },
 

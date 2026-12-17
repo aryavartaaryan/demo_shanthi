@@ -16,7 +16,7 @@ const WELCOME = {
   id: nextId(),
   role: 'companion',
   text:
-    'Hello, I’m Pranav — your companion and friend for this journey.\n\nWelcome. I can help you explore Shanthi’s approach, therapies and programmes, or find a helpful next step. What would you like to understand today?',
+    'I am Pranav, your life transformer companion — and a friend on this journey.\n\nWelcome. I can help you explore Shanthi’s approach, therapies and programmes, or find a helpful next step. What would you like to understand today?',
   showStarters: true,
   ts: Date.now(),
 };
