@@ -25,9 +25,9 @@ export default function DiscoverBanner() {
                 Discover Your Path
                 <span className="btn__arrow" aria-hidden="true"><ArrowRight size={15} /></span>
               </button>
-              <button className="disc-banner__link" type="button" onClick={() => navigate('/discover-your-path#faq')}>
+              <button className="btn btn--ghost" type="button" onClick={() => navigate('/discover-your-path#faq')}>
                 Have Questions? Explore FAQs
-                <span aria-hidden="true"><ArrowRight size={13} /></span>
+                <span className="btn__arrow" aria-hidden="true"><ArrowRight size={14} /></span>
               </button>
             </div>
           </div>

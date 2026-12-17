@@ -32,16 +32,32 @@ export function goSection(e, href) {
     navigate(href);
     const hash = href.split('#')[1];
     if (hash) {
-      window.setTimeout(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 340);
+      let tries = 0;
+      const attempt = () => {
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (tries++ < 8) {
+          window.setTimeout(attempt, 150);
+        }
+      };
+      window.setTimeout(attempt, 120);
     }
     return;
   }
   const id = href.startsWith('#') ? href.slice(1) : href;
   const scroll = () => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // the destination may still be mounting after a route change — retry briefly
+    let tries = 0;
+    const attempt = () => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (tries++ < 8) {
+        window.setTimeout(attempt, 150);
+      }
+    };
+    attempt();
   };
   if (window.location.pathname === '/') {
     scroll();
