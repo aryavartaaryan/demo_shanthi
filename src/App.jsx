@@ -20,6 +20,9 @@ import GroupSessionsModal from './components/modals/GroupSessionsModal';
 import StoryModal from './components/modals/StoryModal';
 import DiscoverBanner from './components/sections/DiscoverBanner';
 import DiscoverYourPath from './pages/DiscoverYourPath';
+import CompanionChat from './pages/CompanionChat';
+import { CompanionProvider } from './components/companion/CompanionContext';
+import CompanionShell from './components/companion/CompanionShell';
 
 export default function App() {
   const [programmeId, setProgrammeId] = useState(null);
@@ -32,6 +35,7 @@ export default function App() {
 
   useEffect(() => subscribe(() => setPath(getPath())), []);
   const isDiscover = path.startsWith('/discover-your-path');
+  const isChat = path.startsWith('/chat');
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
@@ -46,6 +50,7 @@ export default function App() {
   }, []);
 
   return (
+    <CompanionProvider>
     <MotionConfig reducedMotion="user">
       <Preloader onDone={() => setIntroDone(true)} />
       <div className="grain" aria-hidden="true" />
@@ -56,6 +61,8 @@ export default function App() {
       <main id="main">
         {isDiscover ? (
           <DiscoverYourPath onBook={openBooking} onOpenProgramme={openProgramme} />
+        ) : isChat ? (
+          <CompanionChat onBook={openBooking} onOpenProgramme={openProgramme} />
         ) : (
           <>
             <Hero onOpenStory={() => setStoryOpen(true)} ready={introDone} />
@@ -75,6 +82,8 @@ export default function App() {
       <Footer onBook={openBooking} onOpenProgramme={openProgramme} />
 
       <FloatingCta onBook={openBooking} />
+
+      {!isChat && <CompanionShell onBook={openBooking} onOpenProgramme={openProgramme} />}
 
       <ProgrammeModal
         programmeId={programmeId}
@@ -101,5 +110,6 @@ export default function App() {
         }}
       />
     </MotionConfig>
+    </CompanionProvider>
   );
 }
