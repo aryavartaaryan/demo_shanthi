@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 import { booking } from './data/content';
+import { getPath, subscribe } from './lib/router';
 import Preloader from './components/ui/Preloader';
 import Navigation from './components/layout/Navigation';
 import Hero from './components/sections/Hero';
@@ -17,14 +18,20 @@ import Footer from './components/layout/Footer';
 import ProgrammeModal from './components/modals/ProgrammeModal';
 import GroupSessionsModal from './components/modals/GroupSessionsModal';
 import StoryModal from './components/modals/StoryModal';
+import DiscoverBanner from './components/sections/DiscoverBanner';
+import DiscoverYourPath from './pages/DiscoverYourPath';
 
 export default function App() {
   const [programmeId, setProgrammeId] = useState(null);
   const [groupsOpen, setGroupsOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [path, setPath] = useState(getPath);
   const [introDone, setIntroDone] = useState(
     () => typeof window !== 'undefined' && !!sessionStorage.getItem('sa-intro-seen')
   );
+
+  useEffect(() => subscribe(() => setPath(getPath())), []);
+  const isDiscover = path.startsWith('/discover-your-path');
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
@@ -47,15 +54,22 @@ export default function App() {
       <Navigation onBook={openBooking} onOpenProgramme={openProgramme} />
 
       <main id="main">
-        <Hero onOpenStory={() => setStoryOpen(true)} ready={introDone} />
-        <Philosophy />
-        <MeetShanthi onOpenStory={() => setStoryOpen(true)} onBook={openBooking} />
-        <Programmes onOpenProgramme={openProgramme} onBook={openBooking} />
-        <Interlude />
-        <Approach />
-        <Testimonials onBook={openBooking} />
-        <GroupSessions onExplore={() => setGroupsOpen(true)} onBook={openBooking} />
-        <ClarityCall onBook={openBooking} />
+        {isDiscover ? (
+          <DiscoverYourPath onBook={openBooking} onOpenProgramme={openProgramme} />
+        ) : (
+          <>
+            <Hero onOpenStory={() => setStoryOpen(true)} ready={introDone} />
+            <Philosophy />
+            <MeetShanthi onOpenStory={() => setStoryOpen(true)} onBook={openBooking} />
+            <Programmes onOpenProgramme={openProgramme} onBook={openBooking} />
+            <DiscoverBanner />
+            <Interlude />
+            <Approach />
+            <Testimonials onBook={openBooking} />
+            <GroupSessions onExplore={() => setGroupsOpen(true)} onBook={openBooking} />
+            <ClarityCall onBook={openBooking} />
+          </>
+        )}
       </main>
 
       <Footer onBook={openBooking} onOpenProgramme={openProgramme} />
