@@ -36,11 +36,22 @@ export default function CompanionLauncher() {
   const reduce = useReducedMotion();
   const [hint, setHint] = useState(false);
 
+  // Tease the companion briefly on first visit — show for a few seconds, then
+  // step aside. Never lingers until the chat is opened.
   useEffect(() => {
     if (open || sessionStorage.getItem('sa-companion-hinted')) return undefined;
-    const t = setTimeout(() => setHint(true), 4200);
-    return () => clearTimeout(t);
+    const show = setTimeout(() => setHint(true), 3400);
+    return () => clearTimeout(show);
   }, [open]);
+
+  useEffect(() => {
+    if (!hint) return undefined;
+    const hide = setTimeout(() => {
+      setHint(false);
+      sessionStorage.setItem('sa-companion-hinted', '1');
+    }, 5000);
+    return () => clearTimeout(hide);
+  }, [hint]);
 
   useEffect(() => {
     if (open) {
