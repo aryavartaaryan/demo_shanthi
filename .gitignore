@@ -24,3 +24,6 @@ Thumbs.db
 # cache
 .cache/
 .vite/
+
+# local agent tooling (screenshots, scripts)
+.arena/
