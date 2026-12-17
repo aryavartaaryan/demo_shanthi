@@ -8,6 +8,7 @@ import {
   useSpring,
 } from 'framer-motion';
 import { ArrowRight } from '../ui/Icons';
+import HeroBackdrop from './HeroBackdrop';
 import { EASE, EASE_LUXE } from '../../lib/motion';
 
 /* ——— Entrance choreography (steps 1–6) ———
@@ -149,16 +150,15 @@ export default function Hero({ onOpenStory, ready = true }) {
         aria-hidden="true"
       >
         <motion.div className="hero__bg" style={reduce ? undefined : { y: bgY, x: bgPX }}>
-          <motion.img
-            className="hero__bg-img"
-            src="/images/nature/hero-valley.webp"
-            alt=""
-            fetchpriority="high"
+          <motion.div
+            className="hero__bg-img hero__backdrop"
             initial={initial}
             animate={state}
             variants={v.bgImg}
             style={reduce ? undefined : { y: bgPY }}
-          />
+          >
+            <HeroBackdrop reduce={reduce} />
+          </motion.div>
         </motion.div>
         <motion.span
           className="hero__wash"

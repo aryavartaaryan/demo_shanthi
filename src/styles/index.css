@@ -5987,3 +5987,46 @@ ol {
 .interlude__bg img {
   filter: sepia(0.55) saturate(1.5) hue-rotate(-8deg) brightness(0.97);
 }
+
+/* — Hero sunrise carousel (live backdrop) — */
+.hero__backdrop {
+  position: relative;
+  overflow: hidden;
+}
+.hero__slide {
+  position: absolute;
+  inset: 0;
+}
+.hero__slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes heroKenA {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.6%, -1.1%, 0);
+  }
+}
+@keyframes heroKenB {
+  from {
+    transform: scale(1.14) translate3d(1.6%, -1.1%, 0);
+  }
+  to {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+.hero__slide-img--a {
+  animation: heroKenA 10s ease-out both;
+}
+.hero__slide-img--b {
+  animation: heroKenB 10s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide-img--a,
+  .hero__slide-img--b {
+    animation: none;
+  }
+}
