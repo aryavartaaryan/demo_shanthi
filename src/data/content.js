@@ -42,6 +42,7 @@ export const navLinks = [
   { label: 'My Approach', href: '#approach', id: 'approach' },
   { label: 'Testimonials', href: '#testimonials', id: 'testimonials' },
   { label: 'Group Sessions', href: '#groups', id: 'groups' },
+  { label: 'FAQs', href: '/discover-your-path#faq', id: 'faqs' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ];
 
