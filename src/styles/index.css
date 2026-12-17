@@ -6030,3 +6030,78 @@ ol {
     animation: none;
   }
 }
+
+/* — MoreQuestions: compact collapsible topic menu — */
+.comp-more {
+  margin-top: 9px;
+}
+.comp-more__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(166, 122, 60, 0.55);
+  background: rgba(255, 255, 255, 0.55);
+  color: rgba(74, 58, 34, 0.85);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.comp-more__toggle:hover {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.9);
+}
+.comp-more__chev {
+  transition: transform 0.3s ease;
+}
+.comp-more[data-open='true'] .comp-more__chev {
+  transform: rotate(180deg);
+}
+.comp-more__panel {
+  margin-top: 9px;
+  padding: 12px 13px;
+  border: 1px solid rgba(216, 192, 151, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 252, 245, 0.72);
+  display: grid;
+  gap: 11px;
+}
+.comp-more__group {
+  display: grid;
+  gap: 6px;
+}
+.comp-more__label {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(122, 97, 65, 0.75);
+}
+.comp-more__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.comp-more__chip {
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  line-height: 1.35;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 192, 151, 0.55);
+  background: rgba(255, 255, 255, 0.78);
+  color: #4a3a22;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+.comp-more__chip:hover {
+  border-color: var(--gold);
+  background: #fff;
+  transform: translateY(-1px);
+}
